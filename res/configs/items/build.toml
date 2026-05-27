@@ -1,0 +1,75 @@
+# Активные
+
+[[items]]
+name = "Сила теней"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Целебный огонь"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Таран"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+# Пассивные
+
+[[items]]
+name = "Картограф"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Регенерация"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Собиратель"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Неуязвимый"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Инициативность"
+tags = [
+	{ type = "trader" },
+	{ type = "auto-use", name = "Разобрать", index = 1},
+	{ type = "cave-answer" }
+]
+
+[[items]]
+name = "Рыбак"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Воздаяние"
+tags = [{ type = "auc" }, { type = "cave-answer" }]

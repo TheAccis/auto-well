@@ -1,0 +1,38 @@
+[package]
+name = "auto-well"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.49", features = ["rt-multi-thread", "rt", "macros", "time"] }
+reqwest = { version = "0.13", default-features = false, features = [
+	"json",
+	"form",
+	"rustls-no-provider",
+	"http2",
+	"charset",
+] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ring = "0.17"
+urlencoding = "2.1.3"
+
+serde = { version = "1.0", features = ["derive"] }
+toml = { version = "0.9", features = ["serde"] }
+serde_json = "1.0"
+
+rand = "0.9"
+anyhow = "1.0"
+regex = "1.12"
+aho-corasick = "1.1.4"
+
+rhai = { version = "1.24.0", features = ["std", "sync", "serde"] }
+dashmap = "6.1.0"
+fern = { version = "0.7.1", features = ["colored"] }
+log = "0.4.29"
+time = { version = "0.3.47", features = ["formatting", "macros", "local-offset"] }
+serde_with = "3.16.1"
+url = "2.5.8"
+strum = { version = "0.27.2", features = ["derive"] }
+walkdir = "2.5.0"
+strsim = "0.11.1"
+leaky-bucket = "1.1.2"

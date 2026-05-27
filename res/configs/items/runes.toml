@@ -1,0 +1,19 @@
+[[items]]
+name = "Руна усиления: атака"
+tags = [{ type = "auto-use", name = "Использовать", index = 0}]
+
+[[items]]
+name = "Руна усиления: броня"
+tags = [{ type = "auto-use", name = "Использовать", index = 0}]
+
+[[items]]
+name = "Руна усиления: точность"
+tags = [{ type = "auto-use", name = "Использовать", index = 0}]
+
+[[items]]
+name = "Руна усиления: концентрация"
+tags = [{ type = "auto-use", name = "Использовать", index = 0}]
+
+[[items]]
+name = "Руна усиления: удача"
+tags = [{ type = "auto-use", name = "Использовать", index = 0}]

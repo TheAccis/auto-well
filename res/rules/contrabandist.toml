@@ -1,0 +1,14 @@
+[[rules]]
+name = "Безумный контрабандист"
+source = "well"
+trigger = "ваши обычные трофеи по цене в полтора раза выше той"
+logic = '''
+let trophies = parse_int(text.parse(`Трофеев в наличии: (\d+)`));
+
+if trophies > 0 {
+	send(Source::Well, "Продать трофеи");
+}
+else {
+	send(Source::Well, "Уйти");
+}
+'''

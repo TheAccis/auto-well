@@ -1,0 +1,15 @@
+[[rules]]
+name = "3 двери (1)"
+source = "well"
+trigger = "тремя закрытыми дверями."
+logic = '''
+send(Source::Well, "Левая");
+'''
+
+[[rules]]
+name = "3 двери (2)"
+source = "well"
+trigger = "Сокровище явно не там, но может оказаться за"
+logic = '''
+send(Source::Well, "Открыть левую");
+'''

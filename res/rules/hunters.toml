@@ -1,0 +1,118 @@
+[[rules]]
+name = "Гильдия охотников"
+source = "well"
+trigger = { all = [
+	"Репутация охотников",
+	"Осталось заданий",
+	"⌛До обновления",
+] }
+logic = '''
+import "town" as town;
+let target = town::get_target(config, state);
+
+let quest_exists = !text.contains("Текущая задача: нет") && !text.contains("Текущее задание: нет");
+state.set("quest-exists", quest_exists);
+
+let MAX_QUESTS = 3;
+let quest_count = parse_int(text.parse(`Осталось заданий: (\d+)`).or("0"));
+state.set("quest-count", min(quest_count, MAX_QUESTS));
+
+if !quest_exists {
+	send(Source::Well, "Доска заданий");
+}
+else if target == town::TownTarget.Hunters {
+	send(Source::Well, "Обмен трофеев");
+}
+else {
+	send(Source::Well, "Вернуться");
+}
+'''
+
+[[rules]]
+name = "Гильдия охотников - обмен трофеев"
+source = "well"
+trigger = "трофеи Вы желаете обменять?"
+logic = '''
+import "town" as town;
+
+let items = [
+	#{ re: `💀Обычные трофеи: (\d+)`, msg: "Обычные трофеи", key: "trophies", limit: config.well.limits.trophies },
+	#{ re: `🏹Охотничьи трофеи: (\d+)`, msg: "Охотничьи трофеи", key: "hunter-loot", limit: 1 },
+	#{ re: `🐠Рыболовные трофеи: (\d+)`, msg: "Рыболовные трофеи", key: "fish-loot", limit: 1 }
+];
+
+for i in items {
+	let val = parse_int(text.parse(i.re)).or(0);
+
+	if val > 0 && i.limit > 0 {
+		delay();
+		send(Source::Well, i.msg);
+		state.set(i.key, 0);
+	}
+}
+
+town::unlock_target(state);
+send(Source::Well, "Вернуться");
+'''
+
+[[rules]]
+name = "Гильдия охотников - задание выполнено"
+source = "well"
+trigger = "Чтобы принять новое задание (если доступно) - посетите гильдию охотников."
+logic = '''
+state.set("quest-exists", false);
+'''
+
+[[rules]]
+name = "Гильдия охотников - выбор задания"
+source = "well"
+trigger = "📌Листок на доске:"
+logic = '''
+import "town" as town;
+
+let key = "quests";
+
+let quest = state.get(key).or(#{
+	processed_count: 0,
+	best_reward: -1,
+	best_title: "",
+	best_index: 0
+});
+
+let current_title = text.parse(`📜Цель задания: (.*)`);
+let unq = config.well.unreachable_quests;
+let available = current_title != () && !unq.to_array().contains(current_title);
+
+if available {
+	let reward = parse_int(text.parse(`👝Множитель награды: (\d+)%`).or("0"));
+	if reward > quest.best_reward {
+		quest.best_reward = reward;
+		quest.best_title = current_title;
+		quest.best_index = quest.processed_count + 1;
+	}
+}
+
+let quest_count = state.get("quest-count").or(3);
+
+quest.processed_count += 1;
+
+if quest.processed_count < quest_count {
+	state.set(key, quest);
+	return;
+}
+
+if quest.best_index > 0 {
+	info(`Лучшее задание - ${quest.best_title} (№${quest.best_index}), награда ${quest.best_reward}%`);
+	send(Source::Well, `Принять задание ${quest.best_index}`);
+
+	state.set("quest-count", quest_count - 1);
+	state.set("quest-exists", true);
+}
+else {
+	info("Подходящего квеста не нашлось.");
+}
+
+state.set(key, ());
+town::unlock_target(state);
+send(Source::Well, "Обмен трофеев");
+'''

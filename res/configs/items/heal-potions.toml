@@ -1,0 +1,47 @@
+# Названия на поясе
+
+[[items]]
+name = "Идеальное зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13437 }]
+
+[[items]]
+name = "Чудесное зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13436 }]
+
+[[items]]
+name = "Сильное зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13435 }]
+
+[[items]]
+name = "Большое зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13414 }]
+
+[[items]]
+name = "Обычное зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13414 }]
+
+[[items]]
+name = "Простое зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13414 }]
+
+[[items]]
+name = "Слабое зелье"
+tags = [{ type = "potion", priority = 1, shop-id = 13414 }]
+
+# Названия в инвентаре
+
+[[items]]
+name = "Большое зелье здоровья"
+tags = [{ type = "auto-use", name = "Продать", index = 1 }]
+
+[[items]]
+name = "Обычное зелье здоровья"
+tags = [{ type = "auto-use", name = "Продать", index = 1 }]
+
+[[items]]
+name = "Простое зелье здоровья"
+tags = [{ type = "auto-use", name = "Продать", index = 1 }]
+
+[[items]]
+name = "Слабое зелье здоровья"
+tags = [{ type = "auto-use", name = "Продать", index = 1 }]

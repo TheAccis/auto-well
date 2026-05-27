@@ -1,0 +1,62 @@
+[[items]]
+name = "Меч повелителя стихий"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Доспехи стража стихий"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Рыцарские перчатки"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Королевский пояс"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Амулет с жемчугом"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Рыцарские сапоги"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Посох молний"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Башенный щит"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Вечный факел"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]

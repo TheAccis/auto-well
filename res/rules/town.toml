@@ -1,0 +1,18 @@
+[[rules]]
+name = "Город"
+source = "well"
+trigger = "Текущий правитель:"
+logic = '''
+import "town" as town;
+let target = town::get_target(config, state);
+
+if target == town::TownTarget.Tawern {
+	send(Source::Well, "Портовый квартал");
+}
+else if target == town::TownTarget.Hunters {
+	send(Source::Well, "Гильдия охотников");
+}
+else {
+	send(Source::Well, "В колодец");
+}
+'''

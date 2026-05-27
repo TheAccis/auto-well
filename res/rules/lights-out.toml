@@ -1,0 +1,94 @@
+[[rules]]
+name = "Конец испытания Lights Out"
+source = "well"
+trigger = "У Вас получилось активировать все руны разом!"
+logic = '''
+temp_state.set("lo-solution", ());
+'''
+
+[[rules]]
+name = "Испытание Lights Out"
+source = "well"
+trigger = "Квадрат рун:"
+logic = '''
+let field = buttons.filter(|b| b.text.starts_with("✅") || b.text.starts_with("⛔"));
+if field.len() != 9 {
+	error("Количество кнопок не равно 9.");
+	return;
+}
+
+fn field_to_bits(field) {
+	let s = 0;
+	for i in 0..9 {
+		if field[i].text.starts_with("✅") { s |= 1 << i; }
+	}
+	s
+}
+
+fn solve(field) {
+    let masks = [11, 23, 38, 89, 186, 308, 200, 464, 416];
+    let target = 511;
+    let cur = field_to_bits(field);
+    let rhs = cur ^ target;
+
+    let mat = [];
+    for row in 0..9 {
+        let r = 0;
+        for col in 0..9 {
+            if ((masks[col] >> row) & 1) == 1 { r |= 1 << col; }
+        }
+        if ((rhs >> row) & 1) == 1 { r |= 1 << 9; }
+        mat.push(r);
+    }
+
+    let pivot_row = 0;
+    for col in 0..9 {
+        let found = -1;
+        for row in pivot_row..9 {
+            if ((mat[row] >> col) & 1) == 1 { found = row; break; }
+        }
+        if found == -1 { continue; }
+
+        let tmp = mat[pivot_row];
+        mat[pivot_row] = mat[found];
+        mat[found] = tmp;
+
+        for row in 0..9 {
+            if row != pivot_row && ((mat[row] >> col) & 1) == 1 {
+                mat[row] ^= mat[pivot_row];
+            }
+        }
+        pivot_row += 1;
+    }
+
+    let x = 0;
+    for row in 0..9 {
+        for col in 0..9 {
+            if ((mat[row] >> col) & 1) == 1 {
+                if ((mat[row] >> 9) & 1) == 1 { x |= 1 << col; }
+                break;
+            }
+        }
+    }
+
+    let v = [];
+    for i in 0..9 {
+        if ((x >> i) & 1) == 1 { v.push(i); }
+    }
+    v.reverse();
+    v
+}
+
+let solution = temp_state.get("lo-solution");
+if solution == () {
+	temp_state.set("lo-solution", solve(field));
+}
+
+let sol = temp_state.get("lo-solution");
+if sol.len() == 0 { return; }
+
+let idx = sol.pop();
+temp_state.set("lo-solution", sol);
+
+send(Source::Well, field[idx].text);
+'''

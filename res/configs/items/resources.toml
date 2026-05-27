@@ -1,0 +1,31 @@
+[[items]]
+name = "Бревно"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Камень"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Лен"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Железная руда"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Доска"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Каменный блок"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Железный слиток"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Ткань"
+tags = [{ type = "auc" }, { type = "cave-answer" }]

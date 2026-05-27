@@ -1,0 +1,90 @@
+[[rules]]
+name = "Пещера чудес"
+source = "well"
+trigger = "Отправьте букву или текст"
+logic = '''
+let pattern = "";
+for line in text.split("\n") {
+	if line.contains("■") { pattern = line; break; }
+}
+if pattern == "" { error("Паттерн не найден"); return; }
+
+let plen = pattern.len();
+let tried = temp_state.get("cave_tried");
+if tried == () { tried = []; }
+
+let last = temp_state.get("cave_last");
+if last != () && !tried.contains(last) {
+    tried.push(last);
+    temp_state.set("cave_tried", tried);
+}
+
+let candidates = items_by_tag("cave-answer").filter(|a| {
+	if a.name.len() != plen { return false; }
+	for i in 0..plen {
+		let p = pattern[i];
+		if p != '■' && p != a.name[i] { return false; }
+		if p == '■' && a.name[i] == ' ' { return false; }
+	}
+	true
+});
+
+if candidates.len() == 0 { error(`Нет кандидатов для "${pattern}"`); return; }
+
+if candidates.len() == 1 {
+	info(`Ответ: "${candidates[0].name}"`);
+	send(Source::Well, candidates[0].name);
+	return;
+}
+
+info(`Кандидаты: ${candidates.map(|a| a.name)}`);
+
+let counts = #{};
+for a in candidates {
+	let seen = [];
+	for i in 0..plen {
+		if pattern[i] == '■' {
+			let ch = a.name[i].to_string();
+			if !seen.contains(ch) && !tried.contains(ch) && ch != " " {
+				seen.push(ch);
+				counts[ch] = if counts[ch] == () { 1 } else { counts[ch] + 1 };
+			}
+		}
+	}
+}
+
+let best = ""; let best_n = 0;
+for ch in counts.keys() {
+	if counts[ch] > best_n { best_n = counts[ch]; best = ch; }
+}
+
+if best == "" { warn("Нечего угадывать"); return; }
+
+temp_state.set("cave_last", best);
+info(`Угадываем "${best}" (${best_n}/${candidates.len()}), tried: ${tried}`);
+send(Source::Well, best);
+'''
+
+[[rules]]
+name = "Пещера чудес - неправильная буква"
+source = "well"
+trigger = "❌Этой буквы не оказалось среди символов."
+logic = '''
+let last = temp_state.get("cave_last");
+if last == () { return; }
+
+let tried = temp_state.get("cave_tried");
+if tried == () { tried = []; }
+
+if !tried.contains(last) { tried.push(last); }
+temp_state.set("cave_tried", tried);
+info(`Буква "${last}" добавлена в исключения: ${tried}`);
+'''
+
+[[rules]]
+name = "Пещера чудес - слишком долгое ожидание"
+source = "well"
+trigger = "🚫Вы ждали в нерешительности слишком долго"
+logic = '''
+send(Source::Me, `[Бот] Не удалось пройти пещеру чудес в ${get_time()}.`);
+'''

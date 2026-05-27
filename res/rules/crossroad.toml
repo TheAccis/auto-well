@@ -1,0 +1,96 @@
+[[rules]]
+name = "Перекресток"
+source = "well"
+trigger = "перекрестку подземных путей"
+logic = '''
+let dirs = [
+	["западный", "Запад"],
+	["северный", "Север"],
+	["восточный", "Восток"],
+];
+
+let locations = config.well.locations;
+
+fn join_names(locs) {
+	let names = "";
+	for loc in locs {
+		if names != "" { names += ", "; }
+		names += loc.name;
+	}
+	names
+}
+
+fn norm(s) {
+	s.replace("…", "...");
+	s.replace("—", "-");
+	s.replace("?", "");
+	s.replace("!", "");
+	s.to_lower()
+}
+
+fn min_weight(locs) {
+	let best = locs[0];
+	let i = 1;
+	while i < locs.len() {
+		if locs[i].weight < best.weight { best = locs[i]; }
+		i += 1;
+	}
+	best
+}
+
+let paths = [];
+for line in text.split("\n") {
+	let lower = line.to_lower();
+	let dir = dirs.find(|d| lower.contains(d[0]));
+	if dir == () { continue; }
+
+	let matches = lower.parse_all(`путь: "(.*?)" и "(.*?)"$`);
+	if matches.is_empty() { continue; }
+
+	let hints = matches.map(|h| norm(h)).filter(|h| h.len() >= 4);
+	if hints.len() > 0 { paths.push(#{ dir: dir, hints: hints }); }
+}
+
+if paths.is_empty() {
+	send(Source::Well, "Уйти");
+	error("Перекресток: пути не найдены");
+	return;
+}
+
+let candidates = [];
+for path in paths {
+	let best_score = 0;
+	let best_locs = [];
+
+	for loc in locations {
+		if loc.skip { continue; }
+
+		let cfg_hints = loc.hints.to_array().map(|h| norm(h));
+		let score = path.hints.filter(|h| cfg_hints.some(|c| c == h || c.contains(h) || h.contains(c))).len();
+		if score > best_score { best_score = score; best_locs = [loc]; }
+		else if score == best_score && score > 0 { best_locs.push(loc); }
+	}
+
+	if best_locs.is_empty() {
+		warn(`${path.dir[1]} [✗]: не распознан`);
+		continue;
+	}
+
+	let total = path.hints.len();
+	let mark = if best_score == total { "✓" } else { `? ${best_score}/${total}` };
+	info(`${path.dir[1]} [${mark}]: ${join_names(best_locs)}`);
+
+	let best = min_weight(best_locs);
+	candidates.push(#{ dir: path.dir, loc: best, pri: best.weight, score: best_score });
+}
+
+if candidates.is_empty() {
+	send(Source::Well, "Уйти");
+	error("Перекресток: ни один путь не распознан");
+	return;
+}
+
+let chosen = min_weight(candidates.map(|c| #{ weight: c.pri, dir: c.dir, loc: c.loc }));
+info(`Перекресток: идём на ${chosen.dir[1]}, там «${chosen.loc.name}»`);
+send(Source::Well, chosen.dir[1]);
+'''

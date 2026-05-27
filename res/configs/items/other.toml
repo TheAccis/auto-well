@@ -1,0 +1,15 @@
+[[items]]
+name = "Доказательство отваги"
+tags = [{ type = "auto-use", name = "Продать", index = 0 }]
+
+[[items]]
+name = "Трофей победителя"
+tags = [{ type = "auto-use", name = "Сдать гладиаторам", index = 1 }]
+
+[[items]]
+name = "Мешок элитных трофеев"
+tags = [{ type = "auto-use", name = "Открыть", index = 0 }]
+
+[[items]]
+name = "Камень судьбы"
+tags = [{ type = "cave-answer" }]

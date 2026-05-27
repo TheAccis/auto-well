@@ -1,0 +1,52 @@
+[[items]]
+name = "Рассечение"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Слепота"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Слабое исцеление"
+tags = [{ type = "cave-answer" }]
+
+
+[[items]]
+name = "Огонек надежды"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Удар вампира"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Грязный удар"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Мощный удар"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Проклятие тьмы"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кровотечение"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Берсеркер"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Заражение"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Расправа"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Раскол"
+tags = [{ type = "auc" }, { type = "cave-answer" }]

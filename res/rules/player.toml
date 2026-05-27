@@ -1,0 +1,18 @@
+# TODO: Доделать битву с игроком
+
+[[rules]]
+name = "Битва с игроком"
+source = "well"
+trigger = "🎲Проверка скрытности успешно пройдена"
+logic = '''
+send(Source::Well, "Перемирие");
+'''
+
+[[rules]]
+name = "Могила игрока"
+source = "well"
+trigger = "Можно попробовать обыскать останки на предмет ценностей"
+logic = '''
+// send(Source::Well, "Обыскать");
+send(Source::Well, "Уйти");
+'''

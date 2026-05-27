@@ -1,0 +1,42 @@
+[[rules]]
+name = "Растение - поливка"
+source = "well"
+trigger = "Земля вокруг выглядит очень сухой"
+logic = '''
+let key = "water";
+let water = state.get(key).or(0);
+
+if water > 0 {
+	send(Source::Well, "Полить растение");
+	state.set(key, water - 1);
+}
+else {
+	send(Source::Well, "Уйти");
+	warn("В инвентаре нет первозданной воды для поливки растения.");
+}
+'''
+
+[[rules]]
+name = "Растение - ожидание"
+source = "well"
+trigger = "первозданную воду, полив землю."
+logic = '''
+send(Source::Well, "Ждaть");
+'''
+
+[[rules]]
+name = "Растение - выросло"
+source = "well"
+trigger = "Вы вырастили и собрали"
+logic = '''
+send(Source::Well, "Уйти");
+'''
+
+# Такого не должно быть вообще
+[[rules]]
+name = "Растение - нет воды"
+source = "well"
+trigger = "🚫В инвентаре нет первозданной воды для поливки!"
+logic = '''
+send(Source::Well, "Уйти");
+'''

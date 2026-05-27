@@ -1,0 +1,45 @@
+[[rules]]
+name = "Подойти к казино"
+source = "well"
+trigger = "Его уста беззвучно шевелятся, будто рассказывая секреты веков"
+logic = '''
+send(Source::Well, "Подойти");
+'''
+
+[[rules]]
+name = "Казино"
+source = "well"
+trigger = "Новый знак обойдется вам"
+logic = '''
+let signs = [
+	'🍥', // Душа
+	'👑', // Экипировка Адмов/Кровь Адмов
+	'💎', // Осколки
+	'⭐', // Элитный враг/Обломок сердца/Ингредиент адмов
+	'💍', // Случайное кольцо
+	//'🐚', // Озеро
+];
+
+let hp = parse_int(text.parse(`💚Персонаж: (\d+)`));
+let hp_needed = parse_int(text.parse(`(\d+) здоровья`));
+
+let current_signs = {
+	let lines = text.split('\n');
+	let idx = lines.len() - 4;
+	let line = lines[idx];
+	line.replace("(", "");
+	line.replace(")", "");
+	line.to_chars()
+};
+
+let is_special = current_signs[0] in signs;
+let all_same = current_signs[-1] == current_signs[0];
+let go_next = current_signs.len() == 1 && is_special || current_signs.len() > 1 && all_same;
+
+let msg =
+	if go_next { "Дальше" }
+	else if hp <= hp_needed { "Уйти" }
+	else { `${hp_needed}🩸` };
+
+send(Source::Well, msg);
+'''

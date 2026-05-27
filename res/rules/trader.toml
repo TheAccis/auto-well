@@ -1,0 +1,88 @@
+[[rules]]
+name = "Блуждающий магазин - товар"
+source = "well"
+trigger = { all = ["👝", "Цена:"] }
+logic = '''
+let item = text.parse(`(?m)^👝\d+\*(.*)$`);
+item.replace("книга - ", "");
+
+if item == () {
+	error("Ошибка парсинга предмета у торговца");
+}
+
+let price = parse_int(text.parse(`Цена: (\d+)`));
+
+if price == () {
+	error("Ошибка парсинга цены у торговца");
+}
+
+if text.contains("💎") {
+	error(`Аварийная остановка бота из-за ценного предмета у торговца: ${trader.item} (${trader.price} осколков).`);
+	return;
+}
+
+temp_state.set("trader", #{
+	item: item,
+	price: price,
+	choice: ()
+});
+'''
+
+[[rules]]
+name = "Блуждающий магазин"
+source = "well"
+trigger = { any = [
+	"предложить Вам свой товар по очень заманчивым ценам.",
+	"По щелчку костлявых пальцев"
+] }
+logic = '''
+let trader = temp_state.get("trader");
+if trader == () {
+	error("Состояние торговца не найдено");
+	return;
+}
+
+let choice =
+	if text.contains("предложить вам свой товар")
+		{ "Другой товар" }
+	else
+		{ "Уйти" };
+
+trader.choice = choice;
+temp_state.set("trader", trader);
+
+let buyable_items = items_by_tag("trader");
+
+let found = buyable_items.find(|i| trader.item == i.name);
+
+let hint = if found != () { "покупка" } else { "пропуск" };
+info(`Торговец продает ${trader.item} за ${trader.price} золота, ${hint}...`);
+
+let msg =
+	if found != ()
+		{ "Согласиться" }
+	else
+		{ choice };
+
+send(Source::Well, msg);
+'''
+
+[[rules]]
+name = "Блуждающий магазин - недостаточно золота"
+source = "well"
+trigger = "🚫У Вас недостаточно золота!"
+logic = '''
+let trader = temp_state.get("trader");
+if trader == () {
+	error("Состояние торговца не найдено");
+	return;
+}
+
+let msg =
+	if trader != () && trader.choice != ()
+		{ trader.choice }
+	else
+		{ "Уйти" };
+
+send(Source::Well, msg);
+'''

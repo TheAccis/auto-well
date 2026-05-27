@@ -1,0 +1,151 @@
+[[items]]
+name = "Презрение к боли"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Знания древних"
+tags = [{ type = "auto-use", name = "Продать", index = 2 }, { type = "cave-answer" }]
+
+[[items]]
+name = "Браконьер"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Охотник за головами"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Колющий удар"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Режущий удар"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Дробящий удар"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Защитная стойка"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Стойка сосредоточения"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Еретик"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Барьер"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Быстрое восстановление"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Ловкость рук"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Бесстрашие"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Устрашение"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Контратака"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Подвижность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Ошеломление"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Суеверность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Парирование"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Запасливость"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Незаметность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Устойчивость"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Исследователь"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Расчетливость"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Непоколебимый"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Расторопность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Внимательность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Ученик"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Феникс"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Мародер"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Ведьмак"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Водохлеб"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Атлетика"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Гладиатор"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Упорность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Прочность"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Угроза"
+tags = [{ type = "auc" }, { type = "cave-answer" }]

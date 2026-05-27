@@ -1,0 +1,115 @@
+[[rules]]
+name = "Локация"
+source = "well"
+trigger = "🚩Локация"
+logic = '''
+import "town" as town;
+
+state.set("trophies", parse_int(text.parse(`Трoфеев: (\d+)`)));
+state.set("health", parse_int(text.parse(`(\d+)%`)));
+
+let need_rest = {
+	let traumas = state.get("traumas").or(0);
+	let hp = state.get("health").or(100);
+
+	let effective_max_hp = 100 - (traumas * config.well.trauma_damage);
+	hp <= config.well.limits.health && hp < effective_max_hp
+};
+
+let can_follow = state.get("can-follow").or(false);
+// Защита
+if !text.contains("🧭Указан путь до одной из локаций!") {
+	can_follow = false;
+}
+
+let msg = if town::need_hunters(config, state) || (!need_rest && food_ready(profile)) {
+	town::lock_target(config, profile, state);
+	"В портал"
+}
+else if need_rest {
+	"Отдых"
+}
+else if can_follow {
+	state.set("can-follow", false);
+	"Следовать"
+}
+else {
+	"Исследовать уровень"
+};
+
+if state.get("collectors-tools").or(false) {
+	send(Source::Well, msg);
+}
+else {
+	schedule(Source::Well, 20 * 1000, msg);
+}
+'''
+
+[[rules]]
+name = "Исследование уровня"
+source = "well"
+trigger = "🧭Скорость исследования:"
+logic = '''
+import "regular" as regular;
+
+regular::every_location(profile, config, state, temp_state);
+
+state.set("hunger", parse_int(text.parse(`(\d+)%`)));
+
+if text.contains("тут есть что-то интересное...") {
+	send(Source::Well, "Обыскать");
+}
+'''
+
+[[rules]]
+name = "Отдых"
+source = "well"
+trigger = { all = ["⌛", "костра восстановить свои силы и залатать"] }
+logic = '''
+let fish = state.get("fish-food").or(0);
+let meat = state.get("meat-food").or(0);
+let hunger = state.get("hunger").or(100);
+
+if hunger + (fish + meat) * 4 <= 100 && (fish > 0 || meat > 0) {
+	send(Source::Well, "Готовка");
+
+	state.set("fish-food", 0);
+	state.set("meat-food", 0);
+}
+else {
+	send(Source::Well, "Инфо");
+}
+'''
+
+[[rules]]
+name = "Информация при отдыхе"
+source = "well"
+trigger = "Подробная информация по указанным терминам"
+logic = '''
+fn set(state, text, regex, key) {
+	let value = parse_int(text.parse(regex));
+	state.set(key, value);
+}
+
+set(state, text, `💀Трофеи: (\d+)`, "trophies");
+set(state, text, `🖤Травмы: (\d+)`, "traumas");
+set(state, text, `(\d+)/3🐟`, "fish-food");
+set(state, text, `(\d+)/3🍗`, "meat-food");
+set(state, text, `👁Маскировка: (\d+)`, "camouflage");
+
+if state.get("camouflage").or(10) == 0 {
+	send(Source::Me, "Маскировка закончилась в ${get_time()}. Заполните ее снова.");
+}
+
+state.set("quest-exists", !text.contains("📜Задание: нет"));
+'''
+
+[[rules]]
+name = "Ускользнул при нападении"
+source = "well"
+trigger = "Активных зарядов маскировки:"
+logic = '''
+let regex = `Активных зарядов маскировки: (\d+)`;
+let value = parse_int(text.parse(regex));
+state.set("camouflage", value);
+'''

@@ -1,0 +1,45 @@
+[[rules]]
+name = "Сундук"
+source = "well"
+trigger = "Добыча ожидает внутри, но добычей можете оказаться"
+logic = '''
+let skip = {
+	let locs = config.well.locations;
+	let f = locs.to_array().find(|l| l.name == "сундук");
+	f != () && f.skip
+};
+
+let msg = if !skip { "Открыть" } else { "Уйти" };
+send(Source::Well, msg);
+'''
+
+[[rules]]
+name = "Горшок с золотом"
+source = "well"
+trigger = "Вы замечаете горшок с золотом"
+logic = '''
+send(Source::Well, "Продолжить");
+'''
+
+[[rules]]
+name = "Ебаный гоблин"
+source = "well"
+trigger = "обчистить Ваш инвентарь"
+logic = '''
+send(Source::Well, "Продолжить");
+'''
+
+[[rules]]
+name = "Отшельник"
+source = "well"
+trigger = "Вы встретили потрепанного старого отшельника"
+logic = '''
+let skip = {
+	let locs = config.well.locations;
+	let f = locs.to_array().find(|l| l.name == "отшельник");
+	f != () && f.skip
+};
+
+let msg = if !skip { "Бросить кости" } else { "Уйти" };
+send(Source::Well, msg);
+'''

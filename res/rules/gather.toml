@@ -1,0 +1,81 @@
+[[rules]]
+name = "Сбор в локации - Цветок адмов"
+source = "well"
+trigger = { all = [ "Адм", "растущи" ] }
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+send(Source::Well, "Собрать");
+send(Source::Me, "Собран цветок адмов!");
+'''
+
+[[rules]]
+name = "Сбор в локации - Растение"
+source = "well"
+trigger = { all = [ "Вы обнаруживаете", "растущий неподалеку." ] }
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+if !text.contains("адский пещерный корень") {
+	send(Source::Well, "Собрать");
+}
+'''
+
+[[rules]]
+name = "Сбор в локации - Мясной жук"
+source = "well"
+trigger = "🐞Вы обнаруживаете мясного жука, ползущего неподалеку."
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+send(Source::Well, "Собрать");
+'''
+
+[[rules]]
+name = "Осмотр в локации"
+source = "well"
+trigger = { any = [
+	"📚Bы обнаружили",
+	"⚔Bы обнаружили",
+	"🗳Bы обнаружили",
+	"🏮Bы обнаружили",
+	"💀Bы обнаружили",
+	"🛡Bы обнаружили",
+] }
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+send(Source::Well, "Осмотреть");
+'''
+
+[[rules]]
+name = "Освежевание в локации"
+source = "well"
+trigger = { all = [ "покоится", "🐺" ] }
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+send(Source::Well, "Освежевать");
+'''
+
+[[rules]]
+name = "Добыча в локации"
+source = "well"
+trigger = { any = ["🍙Вы", "🍘Вы", "🌲Bы", "🍃Вы"] }
+logic = '''
+if state.get("collectors-tools").or(false) {
+	return;
+}
+
+send(Source::Well, "Добыть");
+'''

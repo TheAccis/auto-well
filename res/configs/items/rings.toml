@@ -1,0 +1,57 @@
+[[items]]
+name = "Кольцо экипировки"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Кольцо зелий"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 1 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Кольцо злого глаза"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кольцо навыков"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кольцо гоблина"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кольцо великана"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кольцо редкостей"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кольцо стойкости"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Малое кольцо силы"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Малое кольцо ловкости"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Малое кольцо выносливости"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Малое кольцо концентрации"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Малое кольцо точности"
+tags = [{ type = "auc" }, { type = "cave-answer" }]

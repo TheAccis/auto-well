@@ -1,0 +1,23 @@
+[[rules]]
+name = "Возможность следования"
+source = "well"
+trigger = "🗺Товарищ по группе указывает Вам путь"
+logic = '''
+let regex = `к (.+)\.`;
+let target = text.parse(regex);
+
+let max_score = 0.0;
+let max_loc = ();
+for loc in config.well.locations {
+    let score = sim_str(loc.name, target);
+
+    if score > max_score {
+        max_score = score;
+		max_loc = loc;
+    }
+}
+
+info(`Возможно следование в локацию «${max_loc.name}» (${max_score} баллов).`);
+
+state.set("can-follow", !max_loc.skip);
+'''

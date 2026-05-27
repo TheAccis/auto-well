@@ -1,0 +1,93 @@
+# Всего попыток - 5
+# Возможные пары:
+# 💖 - Снимает 2 травмы
+# 👝 - Слабая добыча
+# 💀 - Начинает бой
+# 🍖 - +15% сытости
+# 🖤 - +1 травма
+# ❌ - попытки заканчиваются
+
+[[rules]]
+name = "Рунный камень - ход"
+source = "well"
+trigger = "руны на камне:"
+logic = '''
+const NEEDED = ["🍖", "💖", "👝"];
+
+let rss = temp_state.get("rune-stone-state").or(#{
+	known_pairs:   #{},
+	phase:         "idle",
+	first_slot:    (),
+	second_slot:   (),
+	explore_index: 0,
+	attempts:      0
+});
+
+if rss.attempts >= 10 {
+	info("Ходов в рунном камне >= 10.");
+	return;
+}
+
+if rss.phase == "explore-read" {
+	let l1 = buttons[rss.first_slot].text;
+	let l2 = buttons[rss.second_slot].text;
+
+	if rss.known_pairs[l1] == () { rss.known_pairs[l1] = []; }
+	if rss.known_pairs[l2] == () { rss.known_pairs[l2] = []; }
+	rss.known_pairs[l1].push(rss.first_slot);
+	rss.known_pairs[l2].push(rss.second_slot);
+
+	rss.phase = "idle";
+	rss.explore_index += 2;
+	temp_state.set("rune-stone-state", rss);
+	return;
+}
+
+for label in NEEDED {
+	let known = rss.known_pairs[label];
+	if known == () || known.len() < 2 { continue; }
+
+	if rss.phase == "idle" {
+		send(Source::Well, buttons[known[0]].text);
+		rss.attempts += 1;
+		rss.phase = "pair-step-2";
+		rss.first_slot = known[0];
+		rss.second_slot = known[1];
+		temp_state.set("rune-stone-state", rss);
+		return;
+	}
+
+	if rss.phase == "pair-step-2" {
+		send(Source::Well, buttons[rss.second_slot].text);
+		rss.attempts += 1;
+		rss.known_pairs.remove(label);
+		rss.phase = "idle";
+		temp_state.set("rune-stone-state", rss);
+		return;
+	}
+}
+
+if rss.explore_index >= 12 { return; }
+
+if rss.phase == "idle" {
+	send(Source::Well, buttons[rss.explore_index].text);
+	rss.attempts += 1;
+	rss.phase = "explore-step-2";
+	rss.first_slot = rss.explore_index;
+	temp_state.set("rune-stone-state", rss);
+} else if rss.phase == "explore-step-2" {
+	send(Source::Well, buttons[rss.explore_index + 1].text);
+	rss.attempts += 1;
+	rss.phase = "explore-read";
+	rss.second_slot = rss.explore_index + 1;
+	temp_state.set("rune-stone-state", rss);
+}
+'''
+
+[[rules]]
+name = "Рунный камень - конец"
+source = "well"
+trigger = "🚫попытки активации рун закончились."
+logic = '''
+send(Source::Well, "Уйти");
+'''

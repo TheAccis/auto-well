@@ -1,0 +1,169 @@
+[[rules]]
+name = "Дверь испытаний"
+source = "well"
+trigger = "На двeри имеется"
+logic = '''
+if buttons.len() < 2 {
+	error("У двери испытаний должно быть минимум 2 действия.");
+	return;
+}
+
+send(Source::Well, buttons[0].text);
+'''
+
+[[rules]]
+name = "Дверь испытаний - провал"
+source = "well"
+trigger = '''найти соответствующий "ключ"'''
+logic = '''
+send(Source::Well, "Уйти");
+'''
+
+# ---
+
+[[rules]]
+name = "Испытание - Роза"
+source = "well"
+trigger = "В груди моей горел пожар, но сжег меня дотла. Ты имя назови мое, и получи"
+logic = '''
+send(Source::Well, "Роза");
+'''
+
+[[rules]]
+name = "Испытание - Человек"
+source = "well"
+trigger = "Каждая скульптура протягивает вперед руку ладонью вверх, а на сундуке-алтаре"
+logic = '''
+send(Source::Well, "Человек");
+'''
+
+[[rules]]
+name = "Испытание - Зелье памяти"
+source = "well"
+trigger = "ИСПОЛЬЗУЮТ ЗЕЛЬЕ ПАМЯТИ, НО ПОМОГАЕТ ЛИ ОНО НА САМОМ ДЕЛЕ?"
+logic = '''
+let answer = config.well.memory_potion_used;
+send(Source::Well, answer.to_string());
+'''
+
+[[rules]]
+name = "Испытание - Цвет сердца"
+source = "well"
+trigger = "КАКОВ ЦВЕТ СЕРДЦА?"
+logic = '''
+send(Source::Well, "Фиолетовый");
+'''
+
+[[rules]]
+name = "Испытание - Гробница Веков"
+source = "well"
+trigger = "на котором виднеется полустертая надпись на древнем языке"
+logic = '''
+send(Source::Well, "Гробница Веков");
+'''
+
+[[rules]]
+name = "Испытание - Лучшая раса"
+source = "well"
+trigger = "полон волшебства, но какую из четырех"
+logic = '''
+send(Source::Well, "Уйти");
+'''
+
+[[rules]]
+name = "Испытание - Темнолесье"
+source = "well"
+trigger = "спуск на путь к Сердцу"
+logic = '''
+send(Source::Well, "Темнолесье");
+'''
+
+[[rules]]
+name = "Испытание - Имена Адмов"
+source = "well"
+trigger = "4 рычага с именами Адмов. На стене за сундуком располагаются 4 барельефа"
+logic = '''
+send(Source::Well, "Грах");
+delay();
+send(Source::Well, "Ева");
+delay();
+send(Source::Well, "Трор");
+delay();
+send(Source::Well, "Смотритель");
+'''
+
+[[rules]]
+name = "Испытание - Карта мира"
+source = "well"
+trigger = "столике, рядом с сундуком, лежит карта мира, причем настолько старинная, что на ней еще не размечены"
+logic = '''
+send(Source::Well, "Северо-Восток");
+delay();
+send(Source::Well, "Северо-Запад");
+delay();
+send(Source::Well, "Юг материка");
+'''
+
+[[rules]]
+name = "Испытание - Искатели приключений"
+source = "well"
+trigger = "сундуке оставлены 3 практически стертых имени искателей приключений, впервые добравшихся до Сердца Глубин"
+logic = '''
+send(Source::Well, "Гер");
+delay();
+send(Source::Well, "Натаниэль");
+delay();
+send(Source::Well, "Эмбер");
+'''
+
+[[rules]]
+name = "Испытание - Шаги"
+source = "well"
+trigger = "плитами виднеется сундук с сокровищами, а на стене, над ним, три картины: гоблин, шагающий на запад"
+logic = '''
+send(Source::Well, "Шагнуть направо");
+delay();
+send(Source::Well, "Идти вперед");
+delay();
+send(Source::Well, "Шагнуть налево");
+delay();
+send(Source::Well, "Идти вперед");
+'''
+
+[[rules]]
+name = "Испытание - Дополнение слов"
+source = "well"
+trigger = "Аго...ия, ...ерть, рож...ие, жи...ь"
+logic = '''
+send(Source::Well, "Осень");
+delay();
+send(Source::Well, "Зима");
+delay();
+send(Source::Well, "Весна");
+delay();
+send(Source::Well, "Лето");
+'''
+
+[[rules]]
+name = "Испытание - Алхимия"
+source = "well"
+trigger = "зато виднеется алхимический стол с небольшим набором ингредиентов"
+logic = '''
+send(Source::Well, "Пещерный корень");
+delay();
+send(Source::Well, "Первозданная вода");
+delay();
+send(Source::Well, "Рыбий жир");
+'''
+
+[[rules]]
+name = "Испытание - Оружия"
+source = "well"
+trigger = "В бою нужна не только сила, ловкость и выносливость, но и интеллект. Докажи, что ты умеешь подбирать правильный подход"
+logic = '''
+send(Source::Well, "Разрезать мечом");
+delay();
+send(Source::Well, "Ударить молотом");
+delay();
+send(Source::Well, "Уколоть кинжалом");
+'''

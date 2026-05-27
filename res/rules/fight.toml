@@ -1,0 +1,109 @@
+[[rules]]
+name = "Внезапное сражение"
+source = "well"
+trigger = { any = [
+	"нашелся внезапный противник!",
+	"Отдых был прерван на половине",
+] }
+logic = '''
+send(Source::Well, "В бой");
+'''
+
+[[rules]]
+name = "Перед сражением"
+source = "well"
+trigger = "Мoжно cразиться c ним, не теpяя вpeмени"
+logic = '''
+// send(Source::Well, "В бой");
+send(Source::Well, "Прокрасться");
+'''
+
+[[rules]]
+name = "Битва - начало"
+source = "well"
+trigger = { all = ["💚Персонаж:", "👞"] }
+logic = '''
+import "fight" as fight;
+
+for r in config.well.fight.avoid_enemies {
+	if text.contains(r) {
+		send(Source::Well, "Сбежать");
+		delay(3000);
+		send(Source::Well, "Подтвердить");
+		return;
+	}
+}
+
+temp_state.set("fight-state", #{
+	enemy_health: (),
+	potion_count: 1,
+	action: true,
+	skill:  true,
+	belt:   true,
+	escape: true,
+	available_spells: (),
+});
+
+fight::step(temp_state, config, text, buttons);
+'''
+
+[[rules]]
+name = "Битва - ход"
+source = "well"
+trigger = { all = ["Состояние", "💚HP", "❤HP"] }
+logic = '''
+import "fight" as fight;
+fight::step(temp_state, config, text, buttons);
+'''
+
+[[rules]]
+name = "Битва - зелье"
+source = "well"
+trigger = { all = ["У Вас на поясе осталось", "зелий:"] }
+logic = '''
+import "fight" as fight;
+
+let fs = temp_state.get("fight-state");
+if fs == () { error("Идет битва, но состояния битвы нет."); return; }
+
+let regex = `У Вас на поясе осталось (\d+) зелий`;
+fs.potion_count = parse_int(text.parse(regex).or("0"));
+
+let inv = profile.get_inventory();
+let potion = fight::get_best_potion(inv, config);
+send(Source::Well, potion);
+
+temp_state.set("fight-state", fs);
+'''
+
+[[rules]]
+name = "Битва - выпито зелье"
+source = "well"
+trigger = { any = [
+	"Вы выпили зелье здоровья и восстановили",
+	"чтобы успеть выпить зелье до атаки",
+] }
+logic = '''
+import "fight" as fight;
+
+let fs = temp_state.get("fight-state");
+if fs == () { error("Идет битва, но состояния битвы нет."); return; }
+
+if text.contains("Вы выпили зелье здоровья") {
+	fs.potion_count -= 1;
+}
+
+temp_state.set("fight-state", fs);
+
+let action = fight::get_attack(fs, config);
+send(Source::Well, action);
+'''
+
+[[rules]]
+name = "Смерть"
+source = "well"
+trigger = "Вы получаете критическое ранение и травму"
+logic = '''
+let key = "deaths";
+temp_state.set(key, temp_state.get(key).or(0) + 1);
+'''

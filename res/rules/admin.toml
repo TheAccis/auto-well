@@ -1,0 +1,220 @@
+[[rules]]
+name = "Команда - Start"
+source = "me"
+trigger = "/start"
+logic = '''
+state.set("enabled", true);
+send(Source::Me, "[Бот] Включено.");
+'''
+
+[[rules]]
+name = "Команда - Stop"
+source = "me"
+trigger = "/stop"
+logic = '''
+state.set("enabled", false);
+send(Source::Me, "[Бот] Выключено.");
+'''
+
+[[rules]]
+name = "Команда - Toggle"
+source = "me"
+trigger = "/toggle"
+logic = '''
+let key = "enabled";
+let value = !state.get(key);
+state.set(key, value);
+
+let msg = `[Бот] ${if value { "Включено" } else { "Выключено" }}`;
+send(Source::Me, msg);
+'''
+
+[[rules]]
+name = "Команда - Help"
+source = "me"
+trigger = "/help"
+logic = '''
+send(Source::Me, `
+Справка (команды через "/"):
+toggle - Переключить работу бота
+start - Включить бота
+stop - Выключить бота
+---
+debug - Показать отладочную информацию
+info - Показать информацию о состоянии бота
+clear - Очистить полученные предметы
+---
+help - Показать справку
+`);
+'''
+
+[[rules]]
+name = "Команда - Info"
+source = "me"
+trigger = "/info"
+logic = '''
+fn get(map, key, def) {
+	let v = map.get(key);
+	if v == () { def } else { v }
+}
+
+fn signed(val) {
+	let n = parse_int(`${val}`);
+	if n > 0 { `+${val}` } else { `${val}` }
+}
+
+let start = #{};
+for item in state.get("start-inventory") {
+	start[item.name] = item.count;
+}
+
+let excluded_exact = [
+	"предмет на аукционе",
+	"пустая страница",
+	"свободное место",
+	"ценный улов",
+	"трофеи",
+	"травмы",
+
+	"кусок мяса",
+	"сырая рыба",
+
+	"первозданная вода",
+	"оленье копыто",
+	"звериная кожа",
+	"шкура зверя",
+	"шкура оленя",
+	"оленье ухо",
+	"глаз",
+	"клык",
+];
+
+let excluded_contains = [
+	"зелье здоровья",
+    "страница -",
+];
+
+let items = "";
+for item in profile.get_inventory() {
+    if excluded_exact.contains(item.name) { continue; }
+    if excluded_contains.some(|ex| item.name.contains(ex)) { continue; }
+
+    let diff = item.count - get(start, item.name, 0);
+    if diff != 0 {
+        items += `• ${item.name}: ${signed(diff)} шт` + "\n";
+    }
+}
+if items == "" { items = "Ничего не получено"; }
+
+let enabled = get(state, "enabled", false);
+
+send(Source::Me, `
+[Информация]
+${if enabled {"🔆"} else {"🌙"}}Состояние - ${if enabled {"Включено"} else {"Выключено"}}
+⏳Время работы - ${state.get("total-duration").to_format()}
+---
+Прогресс за ${get(state, "duration", ()).to_format()}:
+---
+🧡Полученные уровни - ${get(state, "new-lvl", "0")}
+🍖Голод - ${get(state, "hunger", "?")}%
+🖤Травм - ${get(state, "traumas", "?")}
+☠Смертей - ${get(state, "deaths", "0")}
+---
+👊Сила: ${signed(get(state, "new-strength", "0"))}
+🖐️Ловкость: ${signed(get(state, "new-agility", "0"))}
+❤️Выносливость: ${signed(get(state, "new-endurance", "0"))}
+---
+🚩Исследовано локаций - ${get(state, "locations", "0")}
+🔓Место в инвентаре - ${get(state, "free-slots", "?")}
+👝Охотничьи трофеи - ${get(state, "hunter-loot", "0")}
+👝Предметы:
+${items}
+`);
+'''
+
+[[rules]]
+name = "Команда - Debug"
+source = "me"
+trigger = "/debug"
+logic = '''
+fn format_val(val) {
+	let type = type_of(val);
+
+	if type == "unit" { return "()"; }
+	if type == "timestamp" { return val.to_format(); }
+	if type == "InventoryItem" { return "\n" + `${val.name} (${val.id}) - ${val.count} шт`; }
+
+	if type == "array" {
+		let result = "";
+		for (item, i) in val {
+			if i > 0 { result += ", "; }
+			result += format_val(item);
+		}
+		return "[" + result + "]";
+	}
+
+	return val;
+}
+
+let msg = "[DEBUG]\nВсе значения в state.stats:";
+
+for key in state.keys() {
+	if key == "start-inventory" { continue; }
+
+	let value = state.get(key);
+
+	msg += "\n" + `• ${key} - ${format_val(value)}`;
+}
+
+send(Source::Me, msg);
+'''
+
+[[rules]]
+name = "Команда - Clear"
+source = "me"
+trigger = "/clear"
+logic = '''
+state.set("start-inventory", profile.get_inventory());
+state.set("locations", 0);
+state.set("deaths", 0);
+
+state.set("new-strength", 0);
+state.set("new-agility", 0);
+state.set("new-endurance", 0);
+
+state.set("duration", timestamp());
+
+send(Source::Me, "[Бот] Полученные предметы очищены");
+'''
+
+[[rules]]
+name = "Команда - Books"
+source = "me"
+trigger = "/books"
+logic = '''
+let inv = profile
+    .get_inventory()
+    .filter(|item| item.name.starts_with("страница - ") && item.count / 5 > 0);
+
+let books = "";
+for item in inv {
+    let count = item.count / 5;
+    let name = item.name.sub_string(11);
+
+    books += "\n" + `• ${name} - ${count} шт`;
+}
+if books == "" {
+	books = "\nНичего не собрать"
+}
+
+let msg = `[Доступные к сборке книги]${books}`;
+send(Source::Me, msg);
+'''
+
+[[rules]]
+name = "Конец благословения"
+source = "well"
+trigger = "🚫эффект от благословения атаки окончен."
+logic = '''
+send(Source::Me, `[Бот] 🚫Благословения закончились в ${get_time()}. Возьмите новые.`);
+'''

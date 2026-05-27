@@ -1,0 +1,71 @@
+[[rules]]
+name = "Первозданного целебный источник"
+source = "well"
+trigger = "Излечить травмы можно только после полностью завершенного отдыха (по истечении времени)"
+logic = '''
+state.set("traumas", parse_int(text.parse(`Количество травм: (\d+)`)));
+temp_state.set("event-type", "spring");
+
+send(Source::Well, "Набрать воды");
+'''
+
+[[rules]]
+name = "Первозданного целебный источник - сбор воды"
+source = "well"
+trigger = { any = [
+	"👝Вы получили: 💧Первозданная вода!",
+	"👝Вы получили: 💧Чистая первозданная вода!",
+	"Набирая воду, Вы заметили какой-то сверток, проплывающий неподалеку...",
+] }
+logic = '''
+if temp_state.get("event-type") != "spring" { return; }
+
+send(Source::Well, "Набрать воды");
+
+let key = "water";
+state.set(key, state.get(key).or(0) + 1);
+
+if state.get("free-slots").or(0) <= config.well.limits.free_slots {
+	// Вылить все
+	let water_id = 14439;
+	sell_item(water_id, 1, 1);
+	state.set(key, 0);
+}
+'''
+
+[[rules]]
+name = "Первозданного целебный источник - закончилась вода"
+source = "well"
+trigger = "🚫Вы не можете набрать еще больше воды из этого источника."
+logic = '''
+let threshold = {
+	let hp_limit = config.well.limits.health;
+	let trauma_dmg = config.well.trauma_damage;
+	(100 - hp_limit) / trauma_dmg
+};
+
+let traumas = state.get("traumas").or(0);
+if traumas < threshold {
+	send(Source::Well, "Покинуть источник");
+	info(`Травм (${traumas}) меньше порога (${threshold}), покидаю источник`);
+}
+else {
+	info(`Травм (${traumas}) больше порога (${threshold}), остаюсь на источнике`);
+}
+'''
+
+[[rules]]
+name = "Первозданного целебный источник - конец"
+source = "well"
+trigger = "💖Все травмы успешно излечены"
+logic = '''
+send(Source::Well, "Покинуть");
+'''
+
+[[rules]]
+name = "Целебный источник"
+source = "well"
+trigger = { all = ["целебный источник.", "коридоры"] }
+logic = '''
+send(Source::Well, "Пpoдoлжить");
+'''

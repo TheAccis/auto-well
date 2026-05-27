@@ -1,0 +1,104 @@
+[[rules]]
+name = "Лабиринт"
+source = "well"
+trigger = { any = [
+	"🧭 ветер дует откуда-то",
+	"🧭 ветер берет начало где-то рядом",
+	"🧭 Источник ветра",
+] }
+logic = '''
+fn dir_available(dir) { dir.color == KeyboardButtonColor::Positive }
+
+if buttons.len() < 4 { error("Лабиринт: кнопок меньше 4."); return; }
+
+let north = buttons[0]; let west = buttons[1];
+let east  = buttons[2]; let south = buttons[3];
+
+let x = temp_state.get("maze_x"); if x == () { x = 0; }
+let y = temp_state.get("maze_y"); if y == () { y = 0; }
+let path    = temp_state.get("maze_path");    if path    == () { path    = [];  }
+let visited = temp_state.get("maze_visited"); if visited == () { visited = #{}; }
+
+visited[x.to_string() + "," + y.to_string()] = true;
+
+let avail = [];
+if dir_available(north) { avail.push("N"); }
+if dir_available(west)  { avail.push("W"); }
+if dir_available(east)  { avail.push("E"); }
+if dir_available(south) { avail.push("S"); }
+
+let nbr = #{ "N": [x, y+1], "S": [x, y-1], "E": [x+1, y], "W": [x-1, y] };
+
+let target = text.parse(`Ветер дует откуда-то с ([^\s.,!]+)`);
+let preferred = [];
+if target != () {
+	if target.contains("север")  { preferred.push("N"); }
+	if target.contains("юг")     { preferred.push("S"); }
+	if target.contains("восток") { preferred.push("E"); }
+	if target.contains("запад")  { preferred.push("W"); }
+}
+
+let candidates = [];
+for d in preferred {
+	let n = nbr[d];
+	if avail.contains(d) && visited[n[0].to_string() + "," + n[1].to_string()] == () { candidates.push(d); }
+}
+for d in ["N", "E", "S", "W"] {
+	let n = nbr[d];
+	if avail.contains(d) && visited[n[0].to_string() + "," + n[1].to_string()] == () && !candidates.contains(d) { candidates.push(d); }
+}
+
+let btn = ();
+let next_x = x; let next_y = y;
+let backtracking = false;
+
+if candidates.len() > 0 {
+    let dir = candidates[0];
+    if      dir == "N" { next_y = y + 1; btn = north; }
+    else if dir == "S" { next_y = y - 1; btn = south; }
+    else if dir == "E" { next_x = x + 1; btn = east;  }
+    else               { next_x = x - 1; btn = west;  }
+    path.push([x, y]);
+} else {
+	backtracking = true;
+	if path.len() == 0 { error("Лабиринт: тупик, откатываться некуда."); return; }
+
+	let prev = path[path.len() - 1];
+	let new_path = [];
+	for i in 0..(path.len() - 1) { new_path.push(path[i]); }
+	path = new_path;
+
+	next_x = prev[0]; next_y = prev[1];
+	let dx = next_x - x; let dy = next_y - y;
+	let back_dir = if dy > 0 { "N" } else if dy < 0 { "S" } else if dx > 0 { "E" } else { "W" };
+
+	if !avail.contains(back_dir) {
+		error(`Лабиринт: путь назад (${back_dir}) недоступен на [${x},${y}], stale path`);
+		if avail.len() == 0 { error("Лабиринт: нет доступных направлений."); return; }
+		let fallback = avail[0];
+		let fln = nbr[fallback];
+		next_x = fln[0]; next_y = fln[1];
+		path.push([x, y]);
+		if      fallback == "N" { btn = north; }
+		else if fallback == "S" { btn = south; }
+		else if fallback == "E" { btn = east;  }
+		else                    { btn = west;  }
+	} else {
+		if      back_dir == "N" { btn = north; }
+		else if back_dir == "S" { btn = south; }
+		else if back_dir == "E" { btn = east;  }
+		else                    { btn = west;  }
+	}
+}
+
+temp_state.set("maze_x", next_x);
+temp_state.set("maze_y", next_y);
+temp_state.set("maze_path", path);
+temp_state.set("maze_visited", visited);
+
+let is_near = text.contains("рядом") || text.contains("близко");
+let hint = if text.contains("совсем близко") { " (один шаг!)" } else if is_near { " (рядом!)" } else if target != () { ` (ветер: ${target})` } else { "" };
+info(`Лабиринт [${x},${y}→${next_x},${next_y}] ${if backtracking {"↩"} else {"→"}}${hint}`);
+
+send(Source::Well, btn.text);
+'''

@@ -1,0 +1,90 @@
+# Важные
+
+[[items]]
+name = "Камнецвет"
+tags = [{ type = "trader" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Чистая первозданная вода"
+tags = [
+	{ type = "limit", max = 10 },
+	{ type = "auc" },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Пещерный корень"
+tags = [
+	{ type = "limit", max = 40 },
+	{ type = "cave-answer" },
+	{ type = "auc" },
+]
+
+[[items]]
+name = "Рыбий жир"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 0 },
+	{ type = "limit", max = 15 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Первозданная вода"
+tags = [{ type = "limit", max = 5 }]
+
+# Маскировка
+
+[[items]]
+name = "Болотник"
+tags = [
+	{ type = "limit", max = 5 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Адский корень"
+tags = [
+	{ type = "limit", max = 5 },
+	{ type = "cave-answer" },
+]
+
+# Другие
+
+[[items]]
+name = "Необычный цветок"
+tags = [
+	{ type = "auto-use", name = "Продать", index = 0 },
+	{ type = "cave-answer" },
+]
+
+[[items]]
+name = "Сверкающая чешуя"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Адский гриб"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Корень знаний"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Необычная ракушка"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Рыбий глаз"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Сквернолист"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Чернильник"
+tags = [{ type = "auc" }, { type = "cave-answer" }]
+
+[[items]]
+name = "Кровавый гриб"
+tags = [{ type = "cave-answer" }]

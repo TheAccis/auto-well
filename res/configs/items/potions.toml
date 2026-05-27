@@ -1,0 +1,19 @@
+[[items]]
+name = "Зелье меткости"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Зелье отравления"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Зелье регенерации"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Зелье характеристик"
+tags = [{ type = "cave-answer" }]
+
+[[items]]
+name = "Зелье снятия травм"
+tags = [{ type = "cave-answer" }]

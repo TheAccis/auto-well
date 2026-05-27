@@ -1,0 +1,10 @@
+[[rules]]
+name = "Новый уровень"
+source = "well"
+trigger = "Вы обнаруживаете скрытый проход"
+logic = '''
+send(Source::Well, "Спуститься");
+
+let key = "new-lvl";
+state.set(key, state.get(key).or(0) + 1);
+'''

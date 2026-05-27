@@ -1,0 +1,7 @@
+[[rules]]
+name = "Свободное место"
+source = "well"
+trigger = "🔓Осталось места в инвентаре:"
+logic = '''
+state.set("free-slots", parse_int(text.parse(`инвентаре: (\d+)`)));
+'''

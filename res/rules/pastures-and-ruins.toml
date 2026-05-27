@@ -1,0 +1,94 @@
+[[rules]]
+name = "Угодья"
+source = "well"
+trigger = "Вы вышли к подземным охотничьим угодьям."
+logic = '''
+let key = "event-type";
+temp_state.set(key, "pastures");
+
+let skip = {
+	let locs = config.well.locations;
+	let f = locs.to_array().find(|l| l.name == "угодья");
+	f != () && f.skip
+};
+
+if skip {
+	send(Source::Well, "Прервать охоту");
+}
+'''
+
+[[rules]]
+name = "Охотничьи трофеи"
+source = "well"
+trigger = { any = [
+	"👝Вы получили: Звериная кожа!",
+	"👝Вы получили: оленье копыто",
+	"👝Вы получили: Шкура зверя!",
+	"👝Вы получили: оленьи рога",
+	"👝Вы получили: шкура оленя",
+	"👝Вы получили: оленье ухо",
+	"👝Вы получили: Глаз!",
+	"👝Вы получили: Клык!",
+] }
+logic = '''
+let key = "hunter-loot";
+let target = '👝';
+
+let count = 0;
+for c in text {
+    if c == target {
+        count += 1;
+    }
+}
+
+let loot = state.get(key).or(0);
+state.set(key, loot + count);
+'''
+
+[[rules]]
+name = "Сырое мясо для готовки"
+source = "well"
+trigger = "🍖Добыт кусок мяса."
+logic = '''
+let key = "meat-food";
+let current = state.get(key).or(0);
+state.set(key, current + 1);
+'''
+
+[[rules]]
+name = "Руины"
+source = "well"
+trigger = "Вы вышли к заброшенным руинам"
+logic = '''
+let key = "event-type";
+temp_state.set(key, "ruins");
+
+let skip = {
+	let locs = config.well.locations;
+	let f = locs.to_array().find(|l| l.name == "руины");
+	f != () && f.skip
+};
+
+if skip {
+	send(Source::Well, "Прервать поиск");
+}
+'''
+
+[[rules]]
+name = "Конец охоты/добычи"
+source = "well"
+trigger = { all = ["❌", "дoбычи!"] }
+logic = '''
+let key = "event-type";
+let event = temp_state.get(key);
+
+if event == "pastures" {
+	send(Source::Well, "Прервать охоту");
+}
+else if event == "ruins" {
+	send(Source::Well, "Прервать поиск");
+}
+else {
+	error("event-type не угодья и не руины.");
+}
+'''

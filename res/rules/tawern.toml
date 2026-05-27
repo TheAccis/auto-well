@@ -1,0 +1,48 @@
+[[rules]]
+name = "Портовый квартал"
+source = "well"
+trigger = "Портовый квартал безымянного города."
+logic = '''
+import "town" as town;
+let is_tawern = town::get_target(config, state) == town::TownTarget.Tawern;
+send(Source::Well, { if is_tawern { "Таверна" } else { "Вернуться" } });
+'''
+
+[[rules]]
+name = "Таверна"
+source = "well"
+trigger = "а ведь раньше он был совладельцем \"лавки на колесах\""
+logic = '''
+import "town" as town;
+let is_tawern = town::get_target(config, state) == town::TownTarget.Tawern;
+send(Source::Well, { if is_tawern { "Заказать еду" } else { "Вернуться" } });
+'''
+
+[[rules]]
+name = "Заказ еды"
+source = "well"
+trigger = "📜Меню таверны:"
+logic = '''
+send(Source::Well, "Дешевый обед");
+'''
+
+[[rules]]
+name = "Перекус"
+source = "well"
+trigger = "перекусив, Вы полностью восстанавливаете здоровье и утоляете голод."
+logic = '''
+import "town" as town;
+state.set("hunger", 100);
+
+town::unlock_target(state);
+send(Source::Well, "Вернуться");
+'''
+
+[[rules]]
+name = "Еда еще готовится"
+source = "well"
+trigger = "Еда на кухне еще только готовится"
+logic = '''
+error("Ситуации, когда еда еще готовится, быть не должно.");
+send(Source::Well, "Вернуться");
+'''

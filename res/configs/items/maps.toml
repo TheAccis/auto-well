@@ -1,0 +1,28 @@
+[[items]]
+name = "Карта озера"
+tags = [{ type = "auc" }]
+
+[[items]]
+name = "Карта руин"
+tags = [{ type = "auc" }]
+
+[[items]]
+name = "Карта угодий"
+tags = [{ type = "auc" }]
+
+[[items]]
+name = "Карта сокровищ"
+tags = [{ type = "auc" }]
+
+[[items]]
+name = "Карта окрестностей"
+tags = [{ type = "auc" }]
+
+[[items]]
+name = "Карта источника"
+tags = [{ type = "use-map" }]
+
+[[items]]
+name = "Карта испытания"
+tags = [{ type = "use-map" }]
+# tags = [{ type = "auto-use", name = "Продать", index = 1 }]

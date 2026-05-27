@@ -1,0 +1,65 @@
+[[rules]]
+name = "Сила +1"
+source = "well"
+trigger = { any = [
+    "🏮Вы выпили Зелье силы и успешно повысили силу на 1!",
+    "👊Поздравляем! Ваша сила увеличилась на 1!",
+    "👊Сила +1!"
+] }
+logic = '''
+let key = "new-strength";
+state.set(key, state.get(key).or(0) + 1);
+'''
+
+[[rules]]
+name = "Ловкость +1"
+source = "well"
+trigger = { any = [
+    "🏮Вы выпили Зелье силы и успешно повысили ловкость на 1!",
+    "🖐️Поздравляем! Ваша ловкость увеличилась на 1!",
+    "🖐️Ловкость +1!"
+] }
+logic = '''
+let key = "new-agility";
+state.set(key, state.get(key).or(0) + 1);
+'''
+
+[[rules]]
+name = "Выносливость +1"
+source = "well"
+trigger = { any = [
+    "🏮Вы выпили Зелье выносливости и успешно повысили выносливость на 1!",
+    "❤️Поздравляем! Ваша выносливость увеличилась на 1!",
+    "❤️Выносливость +1!"
+] }
+logic = '''
+let key = "new-endurance";
+state.set(key, state.get(key).or(0) + 1);
+'''
+
+[[rules]]
+name = "Сила -1"
+source = "well"
+trigger = "🚫Вы потеряли 1 силы."
+logic = '''
+let key = "new-strength";
+state.set(key, state.get(key).or(0) - 1);
+'''
+
+[[rules]]
+name = "Ловкость -1"
+source = "well"
+trigger = "🚫Вы потеряли 1 ловкости."
+logic = '''
+let key = "new-agility";
+state.set(key, state.get(key).or(0) - 1);
+'''
+
+[[rules]]
+name = "Выносливость -1"
+source = "well"
+trigger = "🚫Вы потеряли 1 выносливости."
+logic = '''
+let key = "new-endurance";
+state.set(key, state.get(key).or(0) - 1);
+'''

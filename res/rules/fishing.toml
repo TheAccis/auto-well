@@ -1,0 +1,32 @@
+[[rules]]
+name = "Рыбалка"
+source = "well"
+trigger = "Нaживки осталоcь:"
+logic = '''
+let fish_bait = parse_int(text.parse(`Нaживки осталоcь: (\d+)`));
+
+if fish_bait > 0 {
+	send(Source::Well, "Закинуть удочку");
+}
+else {
+	send(Source::Well, "Прeрвать рыбaлку");
+}
+'''
+
+[[rules]]
+name = "Подсечка"
+source = "well"
+trigger = "🎏Поплавок"
+logic = '''
+send(Source::Well, "Подсечь");
+'''
+
+[[rules]]
+name = "Сырая рыба для готовки"
+source = "well"
+trigger = "🐟Сырая рыба +1"
+logic = '''
+let key = "fish-food";
+let current = state.get(key).or(0);
+state.set(key, current + 1);
+'''

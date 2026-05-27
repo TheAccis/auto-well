@@ -1,0 +1,34 @@
+[[rules]]
+name = "Хижина - вход"
+source = "well"
+trigger = "покрытая мхом хижина"
+logic = '''
+send(Source::Well, "Заглянуть в дом");
+'''
+
+[[rules]]
+name = "Хижина - передача"
+source = "well"
+trigger = "но стоит ли передавать ей этот ингредиент?"
+logic = '''
+let excluded = [
+    "💧Чистая первозданная вода",
+];
+for ex in excluded {
+    if text.contains(ex) {
+		info(`Ведьма просит ${ex}, но этот предмет исключен, уходим.`);
+		send(Source::Well, "Не стоит");
+		return;
+	}
+}
+
+send(Source::Well, "Передать");
+'''
+
+[[rules]]
+name = "Хижина - передача красного моха"
+source = "well"
+trigger = "на которой изображен кровавый мох"
+logic = '''
+send(Source::Well, "Передать");
+'''

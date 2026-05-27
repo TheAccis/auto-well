@@ -1,0 +1,23 @@
+[[rules]]
+name = "Уворот от капкана"
+source = "well"
+trigger = "👞обследуя проход, вы натолкнулись"
+logic = '''
+send(Source::Well, "Продoлжить");
+'''
+
+[[rules]]
+name = "Попадание в капкан"
+source = "well"
+trigger = "пережили полученные повреждения"
+logic = '''
+send(Source::Well, "Освободиться");
+'''
+
+[[rules]]
+name = "Попадание в капкан (обезврежен)"
+source = "well"
+trigger = "🔨Ловушка обезврежена!"
+logic = '''
+send(Source::Well, "Продолжить");
+'''
